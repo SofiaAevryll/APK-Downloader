@@ -1,481 +1,448 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AppNiYao · APK download</title>
-  <!-- Font & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <style>
-    /* ===== STYLES ===== */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BTCP App Center</title>
+<meta name="description" content="Download BTC Power Cebu Inc. applications for Android and Windows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<style>
+/* ── Theme tokens ── */
+:root{color-scheme:light;--canvas:#f4f7fb;--surface:#fff;--surface-2:#f5f8ff;--ink:#142337;--muted:#62728a;--soft:#7b899a;--line:#e1e7ee;--line-soft:#edf0f4;--blue:#1559d5;--blue-ink:#1854bc;--blue-line:#dbe5f6;--hover-line:#a5c2f0;--tab-bg:#eaf0f7;--focus:#8ab7ff;--ok:#22a875;--ok-ink:#1b7d55;--and-bg:#e9f6ef;--and-ink:#21734b;--win-bg:#eaf1ff;--win-ink:#2a5bb2;--shadow:#20375e14;--h0:#215dcc;--h1:#b66a13;--h2:#087b75;--h3:#7451ba;--h4:#2c8150;--h5:#b74e7c}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--canvas:#0c1420;--surface:#131e2f;--surface-2:#17243a;--ink:#e6edf6;--muted:#97a6ba;--soft:#8193a9;--line:#23324a;--line-soft:#1d2b40;--blue:#4c8dff;--blue-ink:#8db6ff;--blue-line:#2a3d5e;--hover-line:#3d5f97;--tab-bg:#17243a;--focus:#5f9bff;--ok:#3cc68f;--ok-ink:#6fdcae;--and-bg:#16362a;--and-ink:#7fd6a8;--win-bg:#1a2c4d;--win-ink:#9cbcff;--shadow:#00000040;--h0:#7aa7ff;--h1:#f0a95a;--h2:#4fd0c6;--h3:#b59cf0;--h4:#72cf97;--h5:#ee8fb7}}
+:root[data-theme="dark"]{color-scheme:dark;--canvas:#0c1420;--surface:#131e2f;--surface-2:#17243a;--ink:#e6edf6;--muted:#97a6ba;--soft:#8193a9;--line:#23324a;--line-soft:#1d2b40;--blue:#4c8dff;--blue-ink:#8db6ff;--blue-line:#2a3d5e;--hover-line:#3d5f97;--tab-bg:#17243a;--focus:#5f9bff;--ok:#3cc68f;--ok-ink:#6fdcae;--and-bg:#16362a;--and-ink:#7fd6a8;--win-bg:#1a2c4d;--win-ink:#9cbcff;--shadow:#00000040;--h0:#7aa7ff;--h1:#f0a95a;--h2:#4fd0c6;--h3:#b59cf0;--h4:#72cf97;--h5:#ee8fb7}
 
-    body {
-      background: #f8fafc;
-      font-family: 'Inter', -apple-system, system-ui, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      color: #0b1a2f;
-      line-height: 1.5;
-    }
+/* ── Base ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.6 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}a{color:inherit;text-decoration:none}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1280px;margin:auto;padding:0 32px}
+.ico{width:20px;height:20px;flex:none;vertical-align:middle}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
 
-    .card {
-      max-width: 720px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border-radius: 42px;
-      padding: 3rem 2.5rem;
-      box-shadow: 0 30px 60px -20px rgba(0, 20, 40, 0.25),
-                  0 8px 24px -6px rgba(0, 0, 0, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      transition: box-shadow 0.25s ease;
-    }
+/* ── Header ── */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:16px;line-height:1.3}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#1559d5;color:#fff;font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.2px}
+.top-links{display:flex;gap:28px;color:var(--muted);font-weight:600}.top-links a:hover{color:var(--blue)}
+.internal{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-weight:600}.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
 
-    @media (max-width: 480px) {
-      .card {
-        padding: 2rem 1.5rem;
-        border-radius: 32px;
-      }
-    }
+/* ── Hero ── */
+main.wrap{padding-top:32px;padding-bottom:60px}
+.hero{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(115deg,#102947 0%,#12437f 68%,#1358b6 100%);color:#fff;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;padding:44px;min-height:280px;gap:32px}
+.hero::before{content:"";position:absolute;right:-70px;top:-160px;width:520px;height:520px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06;pointer-events:none}
+.hero>div{position:relative}.hero .eyebrow{color:#a9d2ff}
+.hero h1{font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-1.8px;margin:12px 0 16px;text-wrap:balance}
+.hero p{max-width:500px;color:#d0e0f4;font-size:15px;margin:0 0 26px}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;background:#fff;color:#154b9c;font-weight:700;border-radius:9px;padding:12px 18px;transition:background .15s,transform .15s}.primary:hover{background:#e8f1ff}.primary:active{transform:translateY(1px)}
+.release{background:#ffffff12;border:1px solid #ffffff35;border-radius:16px;padding:22px;backdrop-filter:blur(10px)}.release .eyebrow{color:#b4d7ff}
+.release-head{display:flex;align-items:center;gap:13px;margin:14px 0 10px}.release h2{margin:0;font-size:19px;line-height:1.3}.release-head span{color:#d0e0f4;font-size:13px}
+.release p{font-size:13px;margin:0 0 18px;color:#d0e0f4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.release .primary{width:100%}
+.release .app-icon{background:#ffffff1f;color:#fff}
 
-    .app-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.8rem;
-    }
+/* ── Stats (clickable filters) ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 38px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:17px 20px;display:flex;align-items:center;gap:14px;text-align:left;transition:border-color .15s,box-shadow .15s}
+.stat:hover{border-color:var(--hover-line)}.stat[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.stat strong{font-size:23px;line-height:1.1;display:block}.stat small{color:var(--muted);display:block;font-weight:600}
+.symbol{display:grid;place-items:center;width:45px;height:45px;flex:none;border-radius:12px;color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--surface))}
 
-    .app-icon {
-      width: 64px;
-      height: 64px;
-      background: linear-gradient(145deg, #1e2b3c, #0b1a2f);
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 28px;
-      box-shadow: 0 12px 18px -8px rgba(0, 0, 0, 0.15);
-      flex-shrink: 0;
-    }
+/* ── Catalog toolbar ── */
+.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.heading h2{font-size:27px;letter-spacing:-.8px;line-height:1.2;margin:0 0 5px}.heading p{color:var(--muted);margin:0}.count{color:var(--muted);font-size:12px;white-space:nowrap}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.tabs{display:flex;background:var(--tab-bg);padding:4px;border-radius:10px;gap:3px}
+.tab{border:0;background:transparent;padding:9px 13px;color:var(--muted);border-radius:7px;font-weight:650;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tab.active{background:var(--surface);color:var(--blue-ink);box-shadow:0 1px 4px var(--shadow)}
+.tab .n{font-size:11px;font-weight:700;color:var(--soft);background:var(--line-soft);border-radius:999px;padding:0 7px;line-height:18px}.tab.active .n{color:var(--blue-ink);background:color-mix(in srgb,var(--blue) 12%,var(--surface))}
+.controls{display:flex;align-items:center;gap:10px}
+.search{position:relative;display:flex;align-items:center}.search .ico{position:absolute;left:12px;top:50%;margin-top:-10px;color:var(--soft);pointer-events:none}
+.search input{min-width:0;width:260px;padding:11px 40px 11px 40px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.search kbd{position:absolute;right:10px;font:600 11px/1 Inter,"Segoe UI",sans-serif;color:var(--soft);border:1px solid var(--line);border-radius:5px;padding:3px 6px;background:var(--surface-2)}.search input:focus~kbd,.search input:not(:placeholder-shown)~kbd{display:none}
+select{padding:11px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
 
-    .app-title-group {
-      display: flex;
-      flex-direction: column;
-    }
+/* ── App cards ── */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.app{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:20px;display:flex;flex-direction:column;min-width:0;transition:transform .15s,border-color .15s,box-shadow .15s}
+.app:hover{transform:translateY(-2px);border-color:var(--hover-line);box-shadow:0 8px 22px var(--shadow)}
+.app-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.app-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--tile-ink,var(--h0)) 13%,var(--surface));color:var(--tile-ink,var(--h0));flex:none}.app-icon .ico{width:27px;height:27px}
+.platform{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700;background:var(--and-bg);color:var(--and-ink)}.platform.desktop{background:var(--win-bg);color:var(--win-ink)}.platform .ico{width:14px;height:14px}
+.app h3{font-size:18px;line-height:1.3;letter-spacing:-.35px;margin:16px 0 3px}
+.category{font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--soft);text-transform:uppercase}.category .feat{color:var(--h1)}
+.desc{color:var(--muted);line-height:1.55;margin:10px 0 20px;font-size:13px;flex:1;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.meta{border-top:1px solid var(--line-soft);padding-top:13px;display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:12px;flex-wrap:wrap}.meta strong{color:var(--ink)}
+.updated{color:var(--soft);font-size:11px;margin:6px 0 15px}
+.download{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px solid var(--blue-line);border-radius:8px;color:var(--blue-ink);font-weight:700;background:var(--surface-2);transition:background .15s,color .15s,border-color .15s}
+.download:hover{background:var(--blue);color:#fff;border-color:var(--blue)}.download .ico{width:17px;height:17px}
+.download.started,.primary.started{background:color-mix(in srgb,var(--ok) 14%,var(--surface));border-color:var(--ok);color:var(--ok-ink)}
+.mark{background:color-mix(in srgb,var(--blue) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.empty{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:14px;padding:48px;color:var(--muted)}.empty h3{color:var(--ink);margin:0 0 4px}.empty button{border:0;background:transparent;color:var(--blue);font-weight:700}
 
-    .app-name {
-      font-weight: 700;
-      font-size: 1.9rem;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      color: #0b1a2f;
-    }
+/* ── Install help ── */
+.help{margin-top:48px}.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.help-card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:22px}
+.help-card h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:16px}
+.help-card ol{margin:0;padding-left:20px;color:var(--muted)}.help-card li{margin:6px 0;padding-left:4px}.help-card b{color:var(--ink);font-weight:650}
 
-    .app-version {
-      font-weight: 400;
-      font-size: 0.95rem;
-      color: #5f6c80;
-      letter-spacing: 0.01em;
-      margin-top: 2px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+footer{border-top:1px solid var(--line);background:var(--surface);color:var(--muted)}footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer-title{font-weight:700;color:var(--ink)}
 
-    .app-version i {
-      font-size: 0.7rem;
-      color: #7e8b9e;
-    }
-
-    .description {
-      margin: 1.8rem 0 2.2rem 0;
-      font-weight: 400;
-      font-size: 1.05rem;
-      color: #1e2f44;
-      padding-right: 0.5rem;
-      background: rgba(230, 240, 255, 0.3);
-      padding: 1rem 1.4rem;
-      border-radius: 24px;
-      border-left: 4px solid #2e4b6e;
-      backdrop-filter: blur(2px);
-      line-height: 1.6;
-    }
-
-    .description i {
-      margin-right: 10px;
-      color: #2e4b6e;
-      opacity: 0.7;
-    }
-
-    .download-area {
-      background: #f0f4fe;
-      border-radius: 28px;
-      padding: 1.8rem 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.2rem;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02), 0 6px 12px -8px rgba(0,20,40,0.08);
-      transition: background 0.2s;
-      margin-bottom: 1.2rem;
-    }
-
-    .download-area:last-of-type {
-      margin-bottom: 0;
-    }
-
-    .download-info {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .download-info i {
-      font-size: 2rem;
-      color: #1a304a;
-      background: white;
-      padding: 10px;
-      border-radius: 18px;
-      box-shadow: 0 6px 12px -6px rgba(0,0,0,0.05);
-    }
-
-    .file-details {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .file-name {
-      font-weight: 600;
-      font-size: 1.1rem;
-      color: #0b1a2f;
-      letter-spacing: -0.01em;
-    }
-
-    .file-meta {
-      font-size: 0.85rem;
-      color: #4a5c72;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 2px;
-    }
-
-    .file-meta i {
-      font-size: 0.65rem;
-      background: transparent;
-      padding: 0;
-      box-shadow: none;
-      color: #5b6f88;
-    }
-
-    .btn-download {
-      background: #0b1a2f;
-      border: none;
-      padding: 0.9rem 2.2rem;
-      border-radius: 60px;
-      font-weight: 600;
-      font-size: 1rem;
-      color: white;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 12px 18px -8px rgba(11, 26, 47, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      letter-spacing: 0.3px;
-      white-space: nowrap;
-    }
-
-    .btn-download i {
-      font-size: 1.1rem;
-      transition: transform 0.2s;
-    }
-
-    .btn-download:hover {
-      background: #1c314b;
-      transform: scale(1.02) translateY(-2px);
-      box-shadow: 0 18px 28px -12px rgba(11, 26, 47, 0.4);
-    }
-
-    .btn-download:active {
-      transform: scale(0.97);
-      box-shadow: 0 6px 12px -6px rgba(0,0,0,0.3);
-    }
-
-    .meta-footer {
-      margin-top: 2.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid rgba(0, 0, 0, 0.04);
-    }
-
-    .badge-group {
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(2px);
-      padding: 0.3rem 1rem 0.3rem 0.8rem;
-      border-radius: 60px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #1a304a;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-    }
-
-    .badge i {
-      font-size: 0.75rem;
-      color: #2e4b6e;
-    }
-
-    .footnote {
-      font-size: 0.8rem;
-      color: #4f647c;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      letter-spacing: 0.2px;
-    }
-
-    .footnote i {
-      color: #2e4b6e;
-      opacity: 0.6;
-    }
-
-    @media (max-width: 550px) {
-      .download-area {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 1.5rem;
-      }
-      .btn-download {
-        justify-content: center;
-        padding: 0.9rem 1.5rem;
-        width: 100%;
-      }
-      .download-info {
-        justify-content: center;
-      }
-      .meta-footer {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.8rem;
-      }
-      .app-name {
-        font-size: 1.6rem;
-      }
-      .description {
-        font-size: 0.95rem;
-        padding: 0.8rem 1.2rem;
-      }
-    }
-
-    .card {
-      animation: fadeUp 0.7s ease forwards;
-    }
-    @keyframes fadeUp {
-      0% { opacity: 0; transform: translateY(20px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    ::-webkit-scrollbar {
-      width: 6px;
-      background: #eef2f7;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #bac8db;
-      border-radius: 12px;
-    }
-  </style>
+/* ── Responsive ── */
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{flex-wrap:wrap}.controls{flex:1;justify-content:flex-end}.hero{padding:32px}.search input{width:210px}}
+@media(max-width:690px){.wrap{padding-left:16px;padding-right:16px}.top .wrap{min-height:62px}.top-links{display:none}.internal{font-size:11px}.brand{font-size:14px}.brand small{font-size:10px}.logo{width:36px;height:36px}
+.hero{padding:24px;grid-template-columns:1fr;gap:24px;border-radius:15px}.hero h1{font-size:32px}.hero h1 br{display:none}
+.stats{gap:8px;margin-bottom:30px}.stat{padding:12px 10px;flex-direction:column;align-items:flex-start;gap:7px}.stat strong{font-size:20px}.stat small{font-size:11px}.symbol{height:34px;width:34px}
+.grid,.help-grid{grid-template-columns:1fr}.controls{width:100%}.search{flex:1;min-width:0}.search input{width:100%;min-width:0}.controls select{flex:none}.search kbd{display:none}
+.tabs{width:100%}.tab{flex:1;justify-content:center;padding:8px 4px;font-size:12px}.toolbar{gap:10px}.heading{flex-direction:column;align-items:flex-start}.heading h2{font-size:23px}.count{font-size:11px}.app{padding:18px}main.wrap{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <div class="card">
-    <div class="app-header">
-      <div class="app-icon">
-        <i class="fas fa-cube"></i>
-      </div>
-      <div class="app-title-group">
-        <span class="app-name">AppNiYao</span>
-        <span class="app-version">
-          <i class="fas fa-circle"></i> v2.4.1 · build 241
-        </span>
-      </div>
-    </div>
+<header class="top"><div class="wrap">
+<a href="#" class="brand"><span class="logo" aria-hidden="true">B</span><span>BTC Power Cebu Inc.<small>APPLICATION CENTER</small></span></a>
+<nav class="top-links" aria-label="Main navigation"><a href="#catalog">Applications</a><a href="#latest">Latest release</a><a href="#help">Install help</a></nav>
+<span class="internal"><span class="dot"></span> Software portal</span>
+</div></header>
 
-    <div class="description">
-      <i class="fas fa-arrow-right-to-bracket"></i>
-      Fresh APK releases — optimized, stable, and ready to install.
-      Download the latest versions of AppNiYao apps directly.
-    </div>
+<main class="wrap">
+<section class="hero" id="latest">
+<div><span class="eyebrow">BTCP DIGITAL WORKPLACE</span><h1>Tools for better<br> everyday work.</h1><p>Find the applications you need for production, quality, operations, and more. Download the right version for your device.</p><a class="primary" href="#catalog">Browse applications <span aria-hidden="true">↓</span></a></div>
+<div class="release" id="release"></div>
+</section>
 
-    <!-- Attendance Monitoring APK -->
-    <!-- <div class="download-area">
-      <div class="download-info">
-        <i class="fas fa-file-zipper"></i>
-        <div class="file-details">
-          <span class="file-name">AttendanceMonitoring.apk</span>
-          <span class="file-meta">
-            <i class="fas fa-database"></i> 24.6 MB
-            <i class="fas fa-circle" style="font-size: 0.3rem; opacity: 0.5;"></i>
-            <i class="fas fa-shield-alt"></i> verified
-          </span>
-        </div>
-      </div>
-      <button class="btn-download" data-file="AttendanceMonitoring.apk" data-label="AttendanceMonitoring">
-        <i class="fas fa-download"></i> Download APK
-      </button>
-    </div> -->
+<section class="stats" aria-label="Filter by platform" id="stats"></section>
 
-    <div class="download-area">
-  <div class="download-info">
-    <i class="fas fa-file-zipper"></i>
-    <div class="file-details">
-      <span class="file-name">OpsAC-prod.apk</span>
-      <span class="file-meta">
-        <i class="fa fa-cogs"></i> 1.0.7
-        <i class="fas fa-circle" style="font-size: 0.3rem; opacity: 0.5;"></i>
-        <i class="fas fa-shield-alt"></i> verified
-      </span>
-    </div>
-  </div>
-  <button class="btn-download" data-file="opsacprod-1.0.5.apk" data-label="OpsAC">
-    <i class="fas fa-download"></i> Download APK
-  </button>
+<section id="catalog">
+<div class="heading"><div><h2>Application catalog</h2><p id="subtitle">Find and download the right tool for your team.</p></div><span class="count" id="count" aria-live="polite"></span></div>
+<div class="toolbar">
+<div class="tabs" role="group" aria-label="Filter by platform" id="tabs"></div>
+<div class="controls">
+<label class="search"><span class="sr-only">Search applications</span><span id="searchIcon"></span><input id="query" type="search" placeholder="Search apps…" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+<select id="sort" aria-label="Sort applications"><option value="default">Recommended</option><option value="latest">Latest update</option><option value="name">Name A–Z</option></select>
 </div>
+</div>
+<div class="grid" id="grid"></div>
+</section>
 
+<section class="help" id="help">
+<div class="heading"><div><h2>Install help</h2><p>First time installing? Follow the steps for your device.</p></div></div>
+<div class="help-grid" id="helpGrid"></div>
+</section>
+</main>
 
-    <!-- Torque Registry APK -->
-    <div class="download-area">
-      <div class="download-info">
-        <i class="fas fa-file-zipper"></i>
-        <div class="file-details">
-          <span class="file-name">TorqueRegistry.apk</span>
-          <span class="file-meta">
-            <i class="fas fa-database"></i> 18.2 MB
-            <i class="fas fa-circle" style="font-size: 0.3rem; opacity: 0.5;"></i>
-            <i class="fas fa-shield-alt"></i> verified
-          </span>
-        </div>
-      </div>
-      <button class="btn-download" data-file="TorqueRegistry.apk" data-label="TorqueRegistry">
-        <i class="fas fa-download"></i> Download APK
-      </button>
-    </div>
+<footer><div class="wrap"><span><span class="footer-title">BTCP App Center</span> · © 2026 AppNiYao</span><span>Android APK &amp; Windows EXE installers</span></div></footer>
 
-     <!-- Warehouse Scanner App APK -->
-    <div class="download-area">
-      <div class="download-info">
-        <i class="fas fa-file-zipper"></i>
-        <div class="file-details">
-          <span class="file-name">WarehouseScannerApp.apk</span>
-          <span class="file-meta">
-            <i class="fas fa-database"></i> 18.2 MB
-            <i class="fas fa-circle" style="font-size: 0.3rem; opacity: 0.5;"></i>
-            <i class="fas fa-shield-alt"></i> verified
-          </span>
-        </div>
-      </div>
-      <button class="btn-download" data-file="WarehouseScannerApp.apk" data-label="WarehouseScannerApp">
-        <i class="fas fa-download"></i> Download APK
-      </button>
-    </div>
+<script>
+const APPS = [
+  {
+    id: 'opsac',
+    appName: 'OpsAC',
+    description: 'Field operations companion — attendance, task logging and real-time sync for on-site teams.',
+    category: 'Operations',
+    version: '1.0.5',
+    size: '74.8 MB',
+    group: 'mobile',
+    platform: 'Android',
+    icon: 'fa-cogs',
+    file: 'opsacprod-1.0.5.apk',
+    verified: true,
+    featured: true,
+    updatedAt: 'October 2026'
+  },
+  {
+    id: 'torque',
+    appName: 'Torque Registry',
+    description: 'Record, verify and archive torque readings with an offline-first mobile registry.',
+    category: 'Maintenance',
+    version: '2.1.0',
+    size: '18.2 MB',
+    group: 'mobile',
+    platform: 'Android',
+    icon: 'fa-gauge-high',
+    file: 'TorqueRegistry.apk',
+    verified: true,
+    featured: true,
+    updatedAt: 'July 2026'
+  },
+  {
+    id: 'warehouse',
+    appName: 'Warehouse Scanner',
+    description: 'Barcode scanning, stock counts and inbound / outbound movement in one lightweight app.',
+    category: 'Logistics',
+    version: '1.4.2',
+    size: '18.2 MB',
+    group: 'mobile',
+    platform: 'Android',
+    icon: 'fa-barcode',
+    file: 'WarehouseScannerApp.apk',
+    verified: true,
+    featured: false,
+    updatedAt: 'September 2026'
+  },
+  {
+    id: 'QCcheck',
+    appName: 'QC Checklist',
+    description: 'Streamline your quality control processes with this mobile app.',
+    category: 'Quality',
+    version: '1.0.4',
+    size: '77.8 KB',
+    group: 'mobile',
+    platform: 'Android',
+    icon: 'fa fa-list-alt',
+    file: 'qcprod-1.0.6.apk',
+    verified: true,
+    featured: true,
+    updatedAt: 'September 2026'
+  },
+  {
+    id: 'TMS',
+    appName: 'Attendance Monitoring',
+    description: 'Track clock-ins, shifts and site attendance with photo and GPS verification.',
+    category: 'ALL EMPLOYEES',
+    version: '1.0.1',
+    size: '56.1 MB',
+    group: 'mobile',
+    platform: 'Android',
+    icon: 'fa-user-clock',
+    file: 'tms.apk',
+    verified: true,
+    featured: false,
+    updatedAt: 'October 2026'
+  },
+  {
+    id: 'memento',
+    appName: 'Memento',
+    description: 'Keep the moments that matter. Memento is a private space to save photos, notes, voice clips, and small life moments—organized by time, people, and place—so your most important memories don’t slip away.',
+    category: 'ALL EMPLOYEES',
+    version: '1.0.1',
+    size: '56.1 MB',
+    group: 'mobile',
+    platform: 'Android',
+    icon: 'fa-camera-retro',
+    file: 'memento.apk',
+    verified: true,
+    featured: false,
+    updatedAt: 'October 2026'
+  },
+  {
+    id: 'enterprise-desktop',
+    appName: 'BTC Enterprise Desktop',
+    description: 'Full desktop console for operations management. Installs to C:\\Software\\btc-enterprise-desktop with Desktop and Start Menu shortcuts.',
+    category: 'Operations',
+    version: '1.0.8',
+    size: '44 MB',
+    group: 'desktop',
+    platform: 'Windows',
+    icon: 'fa-window-maximize',
+    file: 'BTC-Enterprise-Setup.exe',
+    verified: true,
+    featured: true,
+    updatedAt: 'December 2026'
+  },
+  {
+    id: 'opsac-desktop',
+    appName: 'OpsAC Desktop',
+    description: 'Full desktop console for operations management.',
+    category: 'Operations',
+    version: '1.0.7',
+    size: '86.4 MB',
+    group: 'desktop',
+    platform: 'Windows',
+    icon: 'fa-window-maximize',
+    file: 'OpsAC-Setup.exe',
+    verified: true,
+    featured: false,
+    updatedAt: 'September 2026'
+  }
+];
 
+const APK_DIR = './apkfiles/';
 
-    <div class="meta-footer">
-      <div class="badge-group">
-        <span class="badge"><i class="fas fa-check-circle"></i> Safe</span>
-        <span class="badge"><i class="fas fa-rocket"></i> v2.4.1</span>
-        <span class="badge"><i class="fas fa-calendar-alt"></i> Jun 2026</span>
-      </div>
-      <div class="footnote">
-        <i class="fas fa-lock"></i> secure download · APK only
-      </div>
-    </div>
+/* ── Icons (keyed by app id, with a fallback per platform) ── */
+const paths = {
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  mobile: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  desktop: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+  check: '<path d="m5 12 5 5L20 7"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+  opsac: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/>',
+  torque: '<path d="M4 17a9 9 0 1 1 16 0M12 13l5-5M7 19h10"/><circle cx="12" cy="13" r="1.5"/>',
+  warehouse: '<path d="M3 4v16M6 4v16M10 4v16M14 4v16M17 4v16M21 4v16"/>',
+  QCcheck: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 9 2 2 4-4m-6 8h8"/>',
+  TMS: '<circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 8-5"/><circle cx="17" cy="16" r="5"/><path d="M17 13v3l2 1"/>',
+  memento: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="m8 6 2-3h4l2 3"/><circle cx="12" cy="13" r="4"/>',
+  'enterprise-desktop': '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8M6 13l3-3 3 2 5-5"/>',
+  'opsac-desktop': '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/><circle cx="12" cy="10" r="2.5"/><path d="M12 5.5v1.5m0 6v1.5M7.5 10H9m6 0h1.5"/>'
+};
+const icon = name => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.desktop}</svg>`;
+const appIcon = a => icon(paths[a.id] ? a.id : a.group);
+const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tile = a => `<span class="app-icon" style="--tile-ink:var(--h${APPS.indexOf(a) % 6})">${appIcon(a)}</span>`;
 
-    <div style="margin-top: 1.8rem; text-align: right; font-size: 0.7rem; color: #8b9bb2; letter-spacing: 0.2px; border-top: 1px dashed rgba(0,0,0,0.04); padding-top: 1.2rem; opacity: 0.7;">
-      <i class="fas fa-code"></i> multiple APKs available · choose your app
-    </div>
-  </div>
+/* "October 2026" -> sortable number. Date.parse() can't read this format in every browser. */
+const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+const when = s => {
+  const m = /^([a-z]+)\s+(\d{4})$/i.exec(String(s).trim());
+  const i = m ? MONTHS.indexOf(m[1].toLowerCase()) : -1;
+  return i < 0 ? 0 : Number(m[2]) * 12 + i;
+};
 
-  <script>
-    (function() {
-      // Get all download buttons
-      const downloadButtons = document.querySelectorAll('.btn-download');
+/* The visitor's device decides which platform is recommended first. */
+const UA = navigator.userAgent;
+const DEVICE = /Android/i.test(UA) ? 'mobile' : /Windows/i.test(UA) ? 'desktop' : null;
+const GROUPS = [
+  { key: 'all', label: 'All apps', hash: '', icon: 'grid' },
+  { key: 'mobile', label: 'Android', hash: '#android', icon: 'mobile' },
+  { key: 'desktop', label: 'Desktop', hash: '#desktop', icon: 'desktop' }
+];
+const countOf = key => key === 'all' ? APPS.length : APPS.filter(a => a.group === key).length;
+const kind = a => a.group === 'mobile' ? 'APK' : a.platform === 'macOS' ? 'DMG' : 'EXE';
 
-      function handleDownload(event) {
-        const button = event.currentTarget;
-        const fileName = button.getAttribute('data-file');
-        const fileLabel = button.getAttribute('data-label');
-        
-        // Save original content
-        const originalContent = button.innerHTML;
-        
-        // Show preparing state
-        button.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Preparing…';
-        button.style.pointerEvents = 'none';
-        button.style.opacity = '0.8';
+const download = (a, cls = 'download') =>
+  `<a class="${cls}" href="${APK_DIR + encodeURIComponent(a.file)}" download="${escapeHTML(a.group === 'mobile' ? 'BTCP-' + a.appName.replace(/\s+/g, '') + '.apk' : a.file)}">` +
+  `${icon('download')}<span class="label">Download ${kind(a)}</span><span class="sr-only"> – ${escapeHTML(a.appName)}</span></a>`;
 
-        setTimeout(() => {
-          // Restore button
-          button.innerHTML = originalContent;
-          button.style.pointerEvents = 'auto';
-          button.style.opacity = '1';
+/* Split the raw text on the query, escape each part, wrap the matches. */
+const highlight = (text, q) => {
+  if (!q) return escapeHTML(text);
+  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i');
+  return String(text).split(re).map((part, i) => i % 2 ? `<mark class="mark">${escapeHTML(part)}</mark>` : escapeHTML(part)).join('');
+};
 
-          // Create download link for the specific APK file
-          const link = document.createElement('a');
-          link.href = `./apkfiles/${fileName}`;
-          link.download = `AppNiYao-${fileLabel}.apk`;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
+/* ── Static sections ── */
+const latest = [...APPS].sort((a, b) => when(b.updatedAt) - when(a.updatedAt) || Number(b.featured) - Number(a.featured))[0];
+document.getElementById('release').innerHTML =
+  `<span class="eyebrow">Latest release · ${escapeHTML(latest.updatedAt)}</span>` +
+  `<div class="release-head">${tile(latest)}<div><h2>${escapeHTML(latest.appName)}</h2><span>v${escapeHTML(latest.version)} · ${escapeHTML(latest.platform)} · ${escapeHTML(latest.size)}</span></div></div>` +
+  `<p>${escapeHTML(latest.description)}</p>${download(latest, 'primary')}`;
 
-          // Success feedback
-          const oldHtml = button.innerHTML;
-          button.innerHTML = '<i class="fas fa-check-circle"></i> Download started';
-          button.style.background = '#1e4a3b';
-          button.style.boxShadow = '0 6px 16px -6px rgba(20,70,50,0.4)';
-          
-          setTimeout(() => {
-            button.innerHTML = oldHtml;
-            button.style.background = '#0b1a2f';
-            button.style.boxShadow = '0 12px 18px -8px rgba(11, 26, 47, 0.25)';
-          }, 2200);
-        }, 900);
-      }
+document.getElementById('stats').innerHTML = GROUPS.map(g =>
+  `<button class="stat" data-group="${g.key}" aria-pressed="false"><span class="symbol">${icon(g.icon)}</span><span><strong>${countOf(g.key)}</strong><small>${g.key === 'all' ? 'Applications' : g.key === 'mobile' ? 'Android apps' : 'Desktop apps'}</small></span></button>`
+).join('');
 
-      // Add click event to each button
-      downloadButtons.forEach(button => {
-        button.addEventListener('click', handleDownload);
-      });
-    })();
-  </script>
+document.getElementById('tabs').innerHTML = GROUPS.map(g =>
+  `<button class="tab" data-group="${g.key}" aria-pressed="false">${g.label}<span class="n">${countOf(g.key)}</span></button>`
+).join('');
+
+document.getElementById('searchIcon').innerHTML = icon('search');
+
+document.getElementById('helpGrid').innerHTML = [
+  ['mobile', 'Android (APK)', [
+    'Tap <b>Download APK</b> on the app you need.',
+    'Open the file from your notifications or the <b>Downloads</b> folder.',
+    'If asked, allow <b>Install unknown apps</b> for your browser, then go back.',
+    'Tap <b>Install</b>. Updates install the same way over the old version.'
+  ]],
+  ['desktop', 'Windows (EXE)', [
+    'Click <b>Download EXE</b> and run the file when it finishes.',
+    'If Windows shows <b>“Windows protected your PC”</b>, click <b>More info</b> → <b>Run anyway</b>.',
+    'Follow the setup. The app is added to your <b>Desktop</b> and <b>Start Menu</b>.',
+    'To remove it later, use <b>Settings › Apps</b> or the Start Menu uninstall shortcut.'
+  ]]
+].map(([ic, title, steps]) =>
+  `<article class="help-card"><h3><span class="symbol">${icon(ic)}</span>${title}</h3><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol></article>`
+).join('');
+
+if (DEVICE) {
+  document.getElementById('subtitle').textContent =
+    `Find and download the right tool for your team. Apps for your ${DEVICE === 'mobile' ? 'Android device' : 'Windows PC'} are listed first.`;
+}
+
+/* ── Catalog ── */
+let group = 'all';
+const query = document.getElementById('query'), sort = document.getElementById('sort'), grid = document.getElementById('grid');
+const rank = a => (DEVICE && a.group === DEVICE ? 2 : 0) + (a.featured ? 1 : 0);
+
+function render() {
+  const q = query.value.trim();
+  const ql = q.toLowerCase();
+  const list = APPS.filter(a =>
+    (group === 'all' || a.group === group) &&
+    [a.appName, a.description, a.category, a.platform, a.version].some(v => v.toLowerCase().includes(ql)));
+  list.sort((a, b) =>
+    sort.value === 'name' ? a.appName.localeCompare(b.appName) :
+    sort.value === 'latest' ? when(b.updatedAt) - when(a.updatedAt) || a.appName.localeCompare(b.appName) :
+    rank(b) - rank(a) || when(b.updatedAt) - when(a.updatedAt));
+
+  document.getElementById('count').textContent = `${list.length} of ${APPS.length} applications`;
+  grid.innerHTML = list.length ? list.map(a => `
+    <article class="app">
+      <div class="app-top">${tile(a)}<span class="platform ${a.group}">${icon(a.group === 'mobile' ? 'mobile' : 'desktop')}${escapeHTML(a.platform)}</span></div>
+      <h3>${highlight(a.appName, q)}</h3>
+      <span class="category">${escapeHTML(a.category)}${a.featured ? ' · <span class="feat">Featured</span>' : ''}</span>
+      <p class="desc" title="${escapeHTML(a.description)}">${highlight(a.description, q)}</p>
+      <div class="meta"><span>Version <strong>${escapeHTML(a.version)}</strong></span><span>${escapeHTML(a.size)}</span></div>
+      <div class="updated">Updated ${escapeHTML(a.updatedAt)}</div>
+      ${download(a)}
+    </article>`).join('')
+    : `<div class="empty"><h3>No applications found</h3><p>Nothing matches “${escapeHTML(q)}”${group !== 'all' ? ' in this platform' : ''}. Try another name or platform.</p><button id="clear">Clear filters</button></div>`;
+}
+
+function setGroup(next, { scroll = false } = {}) {
+  group = GROUPS.some(g => g.key === next) ? next : 'all';
+  document.querySelectorAll('.tab, .stat').forEach(b => {
+    const active = b.dataset.group === group;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
+  /* Keep #android / #desktop in the URL so a filtered view can be shared;
+     leave other anchors (#help, #catalog) alone. */
+  const hash = GROUPS.find(g => g.key === group).hash;
+  if (hash && location.hash !== hash) history.replaceState(null, '', hash);
+  else if (!hash && groupFromHash()) history.replaceState(null, '', location.pathname + location.search);
+  render();
+  if (scroll) document.getElementById('catalog').scrollIntoView();
+}
+
+const groupFromHash = () => (GROUPS.find(g => g.hash && g.hash === location.hash) || {}).key;
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-group]');
+  if (b) setGroup(b.dataset.group);
+});
+document.getElementById('stats').addEventListener('click', e => {
+  const b = e.target.closest('button[data-group]');
+  if (b) setGroup(b.dataset.group, { scroll: true });
+});
+query.addEventListener('input', render);
+query.addEventListener('keydown', e => { if (e.key === 'Escape') { query.value = ''; render(); } });
+sort.addEventListener('change', render);
+grid.addEventListener('click', e => {
+  if (e.target.id === 'clear') { query.value = ''; sort.value = 'default'; setGroup('all'); query.focus(); }
+});
+window.addEventListener('hashchange', () => { const g = groupFromHash(); if (g) setGroup(g, { scroll: true }); });
+
+/* "/" focuses search, like most catalogs */
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    query.focus();
+  }
+});
+
+/* Confirm the download started (the browser handles the actual download) */
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[download]');
+  if (!link || link.classList.contains('started')) return;
+  const label = link.querySelector('.label');
+  const original = label.textContent;
+  const svg = link.querySelector('svg');
+  link.classList.add('started');
+  label.textContent = 'Download started';
+  svg.outerHTML = icon('check');
+  setTimeout(() => {
+    link.classList.remove('started');
+    label.textContent = original;
+    link.querySelector('svg').outerHTML = icon('download');
+  }, 2500);
+});
+
+setGroup(groupFromHash() || 'all');
+</script>
 </body>
 </html>
